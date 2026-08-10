@@ -178,6 +178,38 @@ The notebook also includes a compound figure that pairs each cluster's 3D distri
 
 ---
 
+## Self-Curated Dataset
+
+The repository includes `self_curated_dataset.csv` — the retrieval database used in all experiments (11,450 endgame positions with ≤7 pieces). It was assembled from two sources:
+
+| Source | Positions | WDL Labels | Piece Range |
+|--------|-----------|------------|-------------|
+| Syzygy 3–5 piece tablebases | 1,450 | Ground-truth (chess.syzygy probe) | 3–5 |
+| Lichess open puzzle database | 10,000 | N/A | 3–7 |
+
+### Dataset Columns
+
+| Column | Description |
+|--------|-------------|
+| `fen` | Forsyth-Edwards Notation string |
+| `wdl_label` | Win (+2) / Draw (0) / Loss (−2) / N/A |
+| `source` | Data origin (Syzygy or Lichess) |
+| `piece_count` | Number of pieces on the board |
+| `side_to_move` | `white` or `black` |
+
+### Reproducing the Dataset
+
+```bash
+pip install python-chess zstandard
+python build_self_curated_dataset.py
+```
+
+This script samples positions from `syzygy_345/` and streams the Lichess puzzle database, applying the same filters described in the paper (endgame theme tag, ≤7 piece constraint). The Lichess CSV is downloaded automatically on first run (~290 MB).
+
+### DOI / Access
+
+The dataset is available at: **[10.6084/m9.figshare.33197226](https://doi.org/10.6084/m9.figshare.33197226)**
+
 ## Visualisation Reference
 
 | Function | Layer | What it shows |

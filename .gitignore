@@ -1,0 +1,13 @@
+# Syzygy tablebase files (~823 MB) — download separately
+syzygy_345/
+
+# Lichess puzzle database (~290 MB) — downloaded automatically by build script
+lichess_db_puzzle.csv.zst
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store
